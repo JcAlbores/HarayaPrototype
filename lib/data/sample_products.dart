@@ -1,0 +1,113 @@
+import '../models/product.dart';
+
+final List<Product> sampleProducts = [
+  Product(
+    id: 'p1',
+    name: 'Sun',
+    origin: 'Cordillera',
+    price: 25.0,
+    description: 'A symbol of life, strength, and guidance—this sun design draws from ancient Filipino motifs that honor light as a source of power and protection. Wear it as a mark of resilience and renewed energy, wherever your journey leads.',
+    imagePath: 'assets/images/pdp_photos/Sun_tattoo_pdp.jpg',
+    arOverlayImage: 'assets/images/tattoo_overlay/sun_tattoo.png',
+    isNewArrival: true,
+  ),
+  
+  Product(
+    id: 'p2',
+    name: 'Fern',
+    origin: 'Cordillera',
+    price: 25.0, 
+    description: 'Inspired by the pakô, this fern design represents growth, resilience, and quiet strength in Filipino culture. A subtle symbol of renewal—perfect for those who keep rising, no matter where they’re planted.',
+    imagePath: 'assets/images/pdp_photos/new_fern_pdp.jpg',
+    arOverlayImage: 'assets/images/tattoo_overlay/new_fern_tattoo.png',
+    isNewArrival: true,
+  ),
+  
+  Product(
+    id: 'p3',
+    name: 'Traveller',
+    origin: 'Cordillera',
+    price: 28.0,
+    description: 'Rooted in coastal Filipino symbolism, this design reflects adaptability, protection, and the courage to move forward—even sideways. A mark for wanderers who find strength in every journey, no matter the path.',
+    imagePath: 'assets/images/pdp_photos/cord_traveller_pdp.jpg',
+    arOverlayImage: 'assets/images/tattoo_overlay/cord_traveller_tattoo.png',
+  ),
+  
+    Product(
+    id: 'p4',
+    name: 'Flower',
+    origin: 'Cordillera',
+    price: 28.0,
+    description: 'A timeless symbol of balance and harmony, this floral design echoes indigenous Filipino patterns that celebrate life’s rhythm. Wear it as a quiet reminder of beauty, unity, and inner calm.',
+    imagePath: 'assets/images/pdp_photos/new_flower_pdp.jpg',
+    arOverlayImage: 'assets/images/tattoo_overlay/new_flower_tattoo.png',
+    isNewArrival: true,
+  ),
+    Product(
+    id: 'p5',
+    name: 'Serpent Eagle',
+    origin: 'Cordillera',
+    price: 28.0,
+    description: 'Inspired by ancient Philippine myths, the serpent eagle represents power, vigilance, and protection. A bold emblem of a guardian spirit—watchful, fearless, and always in control.',
+    imagePath: 'assets/images/pdp_photos/cord_serpent_eagle_pdp.jpg',
+    arOverlayImage: 'assets/images/tattoo_overlay/cord_serpent_eagle_tattoo.png',
+  ),
+    Product(
+    id: 'p6',
+    name: 'Snake and Fern',
+    origin: 'Lumad',
+    price: 28.0,
+    description: 'Blending the power of the serpent with the quiet strength of the fern, this design reflects protection, transformation, and balance in indigenous Filipino symbolism. A striking mark of resilience—rooted in nature, guided by instinct.',
+    imagePath: 'assets/images/pdp_photos/lumad_snake_and_fern_pdp.jpg',
+    arOverlayImage: 'assets/images/tattoo_overlay/lumad_snake_and_fern_tattoo.png',
+  ),
+  
+    Product(
+    id: 'p7',
+    name: 'Visayan Flower',
+    origin: 'Visayas',
+    price: 28.0,
+    description: 'Inspired by traditional Visayan patterns, this floral design symbolizes harmony, community, and the rhythm of island life. A balanced emblem of beauty and strength—rooted in the heart of the Visayas.',
+    imagePath: 'assets/images/pdp_photos/visayas_visayan_flower_pdp.jpg',
+    arOverlayImage: 'assets/images/tattoo_overlay/visayas_visayan_flower_tattoo.png',
+  ),
+    Product(
+    id: 'p8',
+    name: 'Python',
+    origin: 'Cordillera',
+    price: 28.0,
+    description: 'A symbol of wisdom, protection, and transformation in Filipino folklore, this python-inspired design represents quiet power and patience. Made for those who move with purpose—calm, aware, and unshaken.',
+    imagePath: 'assets/images/pdp_photos/cord_python_pdp.jpg',
+    arOverlayImage: 'assets/images/tattoo_overlay/cord_python_tatoo.png',
+  ),
+    Product(
+    id: 'p9',
+    name: 'Sunflower',
+    origin: 'Visayas',
+    price: 28.0,
+    description: 'Inspired by the Filipino love for light and optimism, this sunflower design symbolizes loyalty, warmth, and resilience. A bright reminder to always turn toward hope, no matter the season.',
+    imagePath: 'assets/images/pdp_photos/visayas_sunflower_pdp.jpg',
+    arOverlayImage: 'assets/images/tattoo_overlay/visayas_sunflower_tattoo.png',
+  ),
+    Product(
+    id: 'p10',
+    name: 'Protection',
+    origin: 'Lumad',
+    price: 28.0,
+    description: 'Drawn from indigenous Filipino symbolism, this design represents strength, defense, and survival. Worn as a mark of protection, it honors the warrior instinct to stand firm and guard what matters most.',
+    imagePath: 'assets/images/pdp_photos/lumad_teeth_protection_pdp.jpg',
+    arOverlayImage: 'assets/images/tattoo_overlay/lumad_teeth_protection_tattoo.png',
+  ),
+  
+    Product(
+    id: 'p11',
+    name: 'Water',
+    origin: 'Lumad',
+    price: 28.0,
+    description: 'A symbol of flow, adaptability, and life, this design reflects the deep connection of Filipinos to the sea. Wear it as a reminder to move with change—strong, calm, and unbreakable.',
+    imagePath: 'assets/images/pdp_photos/new_water_pdp.jpg',
+    arOverlayImage: 'assets/images/tattoo_overlay/new_water_tattoo.png',
+    isNewArrival: true,
+  ),
+  
+];
