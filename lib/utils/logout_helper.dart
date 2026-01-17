@@ -43,18 +43,10 @@ Future<void> showLogoutConfirmation(BuildContext context) async {
   if (confirmed == true) {
     Navigator.pushAndRemoveUntil(
       context,
-      MaterialPageRoute(builder: (_) => const LoginScreen()),
+      MaterialPageRoute(
+        builder: (_) => const LoginScreen(showLogoutMessage: true),
+      ),
       (route) => false,
     );
-
-    // Delay snackbar slightly so it shows after navigation
-    Future.delayed(const Duration(milliseconds: 300), () {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text("You are logged out successfully"),
-          duration: Duration(seconds: 2),
-        ),
-      );
-    });
   }
 }
