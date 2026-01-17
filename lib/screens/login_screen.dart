@@ -6,7 +6,11 @@ import 'home_screen.dart';
 
 // ---------------- LOGIN SCREEN v5 ----------------
 class LoginScreen extends StatefulWidget {
-  const LoginScreen({super.key});
+  final bool showLogoutMessage;
+  const LoginScreen({
+    super.key,
+    this.showLogoutMessage = false,
+    });
 
   @override
   State<LoginScreen> createState() => _LoginScreenState();
@@ -69,6 +73,18 @@ class _LoginScreenState extends State<LoginScreen> {
   @override 
   void initState() {
     super.initState();
+
+    if (widget.showLogoutMessage) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text("You are logged out successfully"),
+            duration: Duration(seconds: 2),
+          ),
+        );
+      });
+    }
+
     // Reset all fields when returning to this screen
     emailController.clear();
     passwordController.clear();
