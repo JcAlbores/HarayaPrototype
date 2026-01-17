@@ -35,7 +35,7 @@ class OrderHistoryScreen extends StatelessWidget {
                       ),
                       const SizedBox(height: 4),
                       const Text(
-                        "Status: Delivered",
+                        "Status: Processed",
                         style: TextStyle(color: Colors.black54),
                       ),
                     ],
