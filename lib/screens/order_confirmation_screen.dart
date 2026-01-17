@@ -1,41 +1,31 @@
 import 'package:flutter/material.dart';
-import '../utils/app_state.dart';
 import 'home_screen.dart';
 
+
 class OrderConfirmationScreen extends StatelessWidget {
-  const OrderConfirmationScreen({super.key});
+  final String orderId;
+
+  const OrderConfirmationScreen({
+    super.key,
+    required this.orderId,
+  });
 
   @override
   Widget build(BuildContext context) {
-    // Clear cart after successful order
-    orderHistory.add(
-      "Order #HRY-${DateTime.now().millisecondsSinceEpoch.toString().substring(7)}",
-    );
-
-    cartItems.clear();
-
     return Scaffold(
       backgroundColor: Colors.white,
-
       body: Center(
         child: Padding(
           padding: const EdgeInsets.all(24),
           child: Column(
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              const Icon(
-                Icons.check_circle,
-                color: Colors.green,
-                size: 80,
-              ),
+              const Icon(Icons.check_circle, color: Colors.green, size: 80),
               const SizedBox(height: 20),
 
               const Text(
                 "Order Confirmed!",
-                style: TextStyle(
-                  fontSize: 26,
-                  fontWeight: FontWeight.bold,
-                ),
+                style: TextStyle(fontSize: 26, fontWeight: FontWeight.bold),
               ),
 
               const SizedBox(height: 8),
@@ -45,7 +35,7 @@ class OrderConfirmationScreen extends StatelessWidget {
                 style: TextStyle(color: Colors.black54),
               ),
 
-              const SizedBox(height: 16),
+              const SizedBox(height: 35),
 
               Container(
                 padding: const EdgeInsets.all(12),
@@ -54,21 +44,19 @@ class OrderConfirmationScreen extends StatelessWidget {
                   border: Border.all(color: Colors.black26),
                 ),
                 child: Column(
-                  children: const [
+                  children: [
+                    const Text("Order ID",
+                        style: TextStyle(color: Colors.black54)),
+                    const SizedBox(height: 4),
                     Text(
-                      "Order ID",
-                      style: TextStyle(color: Colors.black54),
-                    ),
-                    SizedBox(height: 4),
-                    Text(
-                      "#HRY-23918",
-                      style: TextStyle(
+                      orderId,
+                      style: const TextStyle(
                         fontSize: 18,
                         fontWeight: FontWeight.bold,
                       ),
                     ),
-                    SizedBox(height: 8),
-                    Text(
+                    const SizedBox(height: 8),
+                    const Text(
                       "Estimated delivery: 3–5 business days",
                       style: TextStyle(color: Colors.black54),
                     ),
@@ -76,7 +64,8 @@ class OrderConfirmationScreen extends StatelessWidget {
                 ),
               ),
 
-              const SizedBox(height: 30),
+
+              const SizedBox(height: 35),
 
               SizedBox(
                 width: double.infinity,
@@ -99,9 +88,9 @@ class OrderConfirmationScreen extends StatelessWidget {
                     ),
                   ),
                   child: const Text(
-                    "Continue Shopping",
-                    style: TextStyle(fontSize: 16),
-                  ),
+                      "Continue Shopping",
+                      style: TextStyle(fontSize: 16),
+                    ),
                 ),
               ),
             ],
