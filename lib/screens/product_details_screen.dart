@@ -10,6 +10,7 @@ import 'wishlist_screen.dart';
 import 'search_screen.dart';
 import 'profile_screen.dart';
 
+
 class ProductDetailsScreen extends StatefulWidget {
   final Product product;
   const ProductDetailsScreen({super.key, required this.product});
@@ -51,40 +52,55 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
   }
 
   // ---- Cart toggle ----
-  void _toggleCart() {
-    final wasInCart = isInCart;
+void _toggleCart() {
+  final wasInCart = isInCart;
 
-    setState(() {
-      if (wasInCart) {
-        cartItems.removeWhere(
-          (p) => p.id == widget.product.id,
-        );
-      } else {
-        cartItems.add(widget.product);
-      }
-    });
+  setState(() {
+    if (wasInCart) {
+      cartItems.removeWhere((p) => p.id == widget.product.id);
+    } else {
+      cartItems.add(widget.product);
+    }
+  });
 
-    ScaffoldMessenger.of(context).showSnackBar(
-      SnackBar(
-        content: Text(
-          wasInCart
-              ? "Item removed from cart"
-              : "Item added to cart",
-        ),
-        duration: const Duration(seconds: 3),
-        action: SnackBarAction(
-          label: "VIEW CART",
-          textColor: Colors.white,
-          onPressed: () {
-            Navigator.push(
-              context,
-              MaterialPageRoute(builder: (_) => const CartScreen()),
-            );
-          },
-        ),
-      ),
-    );
-  }
+  final messenger = ScaffoldMessenger.of(context);
+
+  // Clear any existing snackbars
+  messenger.clearSnackBars();
+
+final snackBar = SnackBar(
+  content: Text(
+    wasInCart ? "Item removed from cart" : "Item added to cart",
+    style: const TextStyle(color: Colors.white),
+  ),
+  duration: const Duration(seconds: 1),
+
+  // ✅ flat, edge-to-edge look
+  behavior: SnackBarBehavior.fixed,
+  backgroundColor: Colors.black87,
+  elevation: 0,
+
+  action: SnackBarAction(
+    label: "VIEW CART",
+    textColor: Colors.white,
+    onPressed: () {
+      Navigator.push(
+        context,
+        MaterialPageRoute(builder: (_) => const CartScreen()),
+      );
+    },
+  ),
+);
+
+  messenger.showSnackBar(snackBar);
+
+  // 🔑 FORCE AUTO-DISMISS AFTER 1 SECOND
+  Future.delayed(const Duration(seconds: 3), () {
+    if (!mounted) return;
+    messenger.hideCurrentSnackBar();
+  });
+}
+
 
   @override
   Widget build(BuildContext context) {
@@ -190,13 +206,12 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
           // ORIGIN / PRICE
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: const [
-              Text("Origin",
-                  style:
-                      TextStyle(fontSize: 14, color: Colors.black54)),
+            children: [
+              Text(product.origin,
+                style: const TextStyle(color: Colors.black54)),
               Text("Price",
                   style:
-                      TextStyle(fontSize: 14, color: Colors.black54)),
+                      const TextStyle(fontSize: 14, color: Colors.black54)),
             ],
           ),
           const SizedBox(height: 4),
@@ -217,9 +232,9 @@ class _ProductDetailsScreenState extends State<ProductDetailsScreen> {
             ],
           ),
 
-          const SizedBox(height: 6),
-          Text(product.origin,
-              style: const TextStyle(color: Colors.black54)),
+          // const SizedBox(height: 6),
+          // Text(product.origin,
+          //     style: const TextStyle(color: Colors.black54)),
 
           const SizedBox(height: 16),
 
