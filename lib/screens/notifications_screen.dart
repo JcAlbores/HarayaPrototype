@@ -11,12 +11,12 @@ class NotificationsScreen extends StatelessWidget {
         children: const [
           ListTile(
             leading: Icon(Icons.local_shipping),
-            title: Text("Order #1023 shipped"),
+            title: Text("Order #HRY-1768631291023 shipped"),
             subtitle: Text("Your tattoo is on the way"),
           ),
           ListTile(
             leading: Icon(Icons.check_circle),
-            title: Text("Order #1018 delivered"),
+            title: Text("Order #HRY-1768631291018 delivered"),
             subtitle: Text("We hope you love it!"),
           ),
         ],
