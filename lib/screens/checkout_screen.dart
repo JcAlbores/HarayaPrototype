@@ -3,12 +3,36 @@ import '../utils/app_state.dart';
 import 'order_confirmation_screen.dart';
 import 'processing_order_modal.dart';
 
-
 class CheckoutScreen extends StatelessWidget {
   const CheckoutScreen({super.key});
 
-  double get subtotal =>
-      cartItems.fold(0, (sum, item) => sum + item.price);
+  double get subtotal {
+    double sum = 0;
+    for (final p in cartItems) {
+      sum += p.price; // quantity is prototype-level (same as cart)
+    }
+    return sum;
+  }
+
+
+      
+  void _placeOrder(BuildContext context) {
+    final String newOrderId = generateOrderId();
+
+    // ✅ Store order immediately
+    orderHistory.insert(0, newOrderId); // latest first
+
+    // ✅ Clear cart
+    cartItems.clear();
+
+    // ✅ Navigate with SAME order ID
+    Navigator.pushReplacement(
+      context,
+      MaterialPageRoute(
+        builder: (_) => OrderConfirmationScreen(orderId: newOrderId),
+      ),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -76,38 +100,26 @@ class CheckoutScreen extends StatelessWidget {
         child: SizedBox(
           width: double.infinity,
           child: ElevatedButton(
-            // onPressed: () {
-            //   Navigator.pushReplacement(
-            //     context,
-            //     MaterialPageRoute(
-            //       builder: (_) => const OrderConfirmationScreen(),
-            //     ),
-            //   );
-            // },
-            onPressed: () async {
-            // SHOW processing modal
-            showDialog(
-              context: context,
-              barrierDismissible: false, // important
-              builder: (_) => const ProcessingOrderModal(),
-            );
 
-            // Simulate backend processing
-            await Future.delayed(const Duration(seconds: 4));
 
-            // if (!mounted) return;
+          onPressed: () async {
+          // SHOW processing modal
+          showDialog(
+            context: context,
+            barrierDismissible: false,
+            builder: (_) => const ProcessingOrderModal(),
+          );
 
-            // CLOSE modal
-            Navigator.pop(context);
+          // Simulate backend processing
+          await Future.delayed(const Duration(seconds: 4));
 
-            // NAVIGATE to success screen
-            Navigator.pushReplacement(
-              context,
-              MaterialPageRoute(
-                builder: (_) => const OrderConfirmationScreen(),
-              ),
-            );
-          },
+          // CLOSE modal
+          Navigator.pop(context);
+
+          // ✅ PLACE ORDER (this now handles everything)
+          _placeOrder(context);
+        },
+
 
             style: ElevatedButton.styleFrom(
               backgroundColor: Colors.black,
