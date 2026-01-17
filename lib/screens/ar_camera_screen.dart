@@ -65,40 +65,6 @@ class _ARCameraScreenState extends State<ARCameraScreen> {
     if (mounted) setState(() => _isCameraReady = true);
   }
 
-  // Future<void> _checkAROnboarding() async {
-  //   final prefs = await SharedPreferences.getInstance();
-  //   final hasSeen = prefs.getBool(kHasSeenAROnboarding) ?? false;
-
-  //   if (!hasSeen) {
-  //     setState(() {
-  //       showOnboarding = true;
-  //     });
-  //   }
-  // }
-
-  // Future<void> _completeOnboarding() async {
-  //   //final prefs = await SharedPreferences.getInstance();
-  //   //await prefs.setBool(kHasSeenAROnboarding, true);
-
-  //   setState(() {
-  //     showOnboarding = false;
-  //   });
-
-  //   // Delay tattoo overlay appearance
-  //   _showTattooWithDelay();
-  // }
-
-  // void _showTattooWithDelay() {
-  //   Future.delayed(const Duration(seconds: 1), () {
-  //     if (mounted) {
-  //       setState(() {
-  //         showTattooOverlay = true; // your existing flag
-  //       });
-  //     }
-  //   });
-  // }
-
-
 
 
   @override
@@ -215,26 +181,6 @@ class _ARCameraScreenState extends State<ARCameraScreen> {
                   Positioned.fill(
                     child: CameraPreview(_cameraController!),
                   ),
-                  // if (showOnboarding)
-                  //   AROnboardingOverlay(
-                  //     onFinish: _completeOnboarding,
-                  //   ),
-                  // if (showOnboarding)
-                  //   AROnboardingOverlay(
-                  //     onFinish: () {
-                  //       setState(() {
-                  //         showOnboarding = false;
-                  //       });
-                  //     },
-                  //   ),
-                  // if (showOnboarding)
-                  //   AROnboardingOverlay(
-                  //     onFinish: () {
-                  //       setState(() {
-                  //         showOnboarding = false;
-                  //       });
-                  //     },
-                  //   ),
 
 
 
@@ -375,7 +321,8 @@ class _ARCameraScreenState extends State<ARCameraScreen> {
                                 child: ElevatedButton.icon(
                                   onPressed: _toggleCart,
                                   style: ElevatedButton.styleFrom(
-                                    backgroundColor: Colors.black,
+                                    backgroundColor:
+                                      isInCart ? Colors.grey[800] : Colors.black,
                                     padding:
                                         const EdgeInsets.symmetric(
                                             vertical: 14),
@@ -386,7 +333,7 @@ class _ARCameraScreenState extends State<ARCameraScreen> {
                                   ),
                                   icon: Icon(
                                     isInCart
-                                        ? Icons.check
+                                        ? Icons.check_circle
                                         : Icons.shopping_cart,
                                     color: Colors.white,
                                   ),
